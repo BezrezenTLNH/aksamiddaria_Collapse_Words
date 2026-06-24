@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word Web</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-mockup" aria-label="iPhone 17 Pro Max game mockup">
+        <div class="phone-speaker" aria-hidden="true"></div>
+        <div class="phone-screen">
+          <img class="screen-bg-img" src="assets/bg-level-1.png" alt="" aria-hidden="true" />
+          <header class="game-header" aria-label="Game controls">
+            <button id="homeButton" class="icon-button" type="button" aria-label="Home">⌂</button>
+            <div class="level-stack">
+              <strong id="levelTitle">Level 1</strong>
+              <div class="level-progress" aria-label="Level progress">
+                <span id="levelProgress"></span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button id="newGame" class="icon-button" type="button" aria-label="Restart">↻</button>
+              <button id="nextLevel" class="icon-button level-switch" type="button" aria-label="Next level">›</button>
+            </div>
+          </header>
+
+          <span id="lettersLeft" class="sr-only">0</span>
+
+          <section class="arena" aria-label="Letter arena">
+            <svg id="board" class="board" viewBox="0 0 720 720" role="application" aria-label="Letter network game">
+              <defs>
+                <linearGradient id="glassCircleGradient" x1="128" y1="96" x2="592" y2="624" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.76" />
+                  <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.46" />
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0.24" />
+                </linearGradient>
+                <filter id="liquidGlass" x="-32%" y="-32%" width="164%" height="164%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur" />
+                  <feOffset in="blur" dx="0" dy="14" result="shadow" />
+                  <feColorMatrix in="shadow" type="matrix" values="0 0 0 0 0.05 0 0 0 0 0.32 0 0 0 0 0.58 0 0 0 0.3 0" result="softShadow" />
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="softGraphic" />
+                  <feSpecularLighting in="blur" surfaceScale="8" specularConstant="0.55" specularExponent="18" lighting-color="#ffffff" result="shine">
+                    <fePointLight x="180" y="120" z="160" />
+                  </feSpecularLighting>
+                  <feComposite in="shine" in2="SourceAlpha" operator="in" result="shineClip" />
+                  <feMerge>
+                    <feMergeNode in="softShadow" />
+                    <feMergeNode in="softGraphic" />
+                    <feMergeNode in="shineClip" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <circle class="board-boundary" cx="360" cy="360" r="314"></circle>
+              <circle class="board-ring ring-one" cx="360" cy="360" r="248"></circle>
+              <circle class="board-ring ring-two" cx="360" cy="360" r="178"></circle>
+              <g id="edgeLayer"></g>
+              <g id="selectionLayer"></g>
+              <g id="nodeLayer"></g>
+            </svg>
+          </section>
+
+          <section class="bottom-sheet" aria-label="Current game">
+            <strong id="currentWord" class="sr-only">-</strong>
+            <div class="word-bank">
+              <div class="word-bank-head">
+                <small>Available words</small>
+                <span id="wordsFound">0/0</span>
+              </div>
+              <ul id="wordList"></ul>
+            </div>
+          </section>
+
+          <div class="message" id="message" role="status" aria-live="polite">Drag through connected letters.</div>
+          <section class="start-overlay" id="startOverlay" aria-label="Start game">
+            <div class="start-content">
+              <button id="startGame" class="start-button" type="button">Start</button>
+            </div>
+          </section>
+          <section class="level-complete" id="levelComplete" aria-label="Level complete" hidden>
+            <div class="complete-card">
+              <small>Level complete</small>
+              <strong id="completeTitle">Great job!</strong>
+              <div class="complete-actions">
+                <button id="retryLevel" type="button">Restart</button>
+                <button id="continueLevel" type="button">Continue</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="words.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
